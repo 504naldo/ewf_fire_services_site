@@ -77,9 +77,36 @@ still requires access to the property's Realtime/DebugView reports.
 
 ## Running the rendered checks
 
-With Playwright installed for the test environment and Chromium installed via
-`playwright install chromium`, run `node --test tests/browser/*.cjs`.
-Set `CHROME_BIN` to use an existing Chrome executable, or install Playwright's
-WebKit and set `QA_BROWSER=webkit`. The tests serve this checkout from disk,
-intercept native provider POSTs and block external traffic. They require no
-provider or analytics credentials.
+Use Node.js 22 or later. From the repository root, install the locked test
+dependencies and run the checks:
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run browsers:install
+npm run test:browser
+```
+
+`package-lock.json` pins Playwright and its dependencies; the browser installer
+selects the matching Chromium headless shell. Browser binaries are stored in
+Playwright's cache, outside the repository. `npm run test:all` runs both the
+unit and rendered suites after setup. The explicit browser test list excludes
+`fixture.cjs`, which is a helper rather than a test suite.
+
+If a compatible Chrome or Chromium binary is already installed, skip the browser
+download and pass its actual executable path:
+
+```sh
+CHROME_BIN=/absolute/path/to/chrome npm run test:browser
+```
+
+A missing browser executable is an environment failure, not a skipped or passed
+check. To check WebKit, run `npx playwright install webkit` and then
+`QA_BROWSER=webkit npm run test:browser`. Linux hosts also need the system
+libraries required by the selected Playwright browser.
+
+The tests serve this checkout from disk, intercept native provider POSTs and
+block external traffic, including Analytics. They require no provider or
+analytics credentials and do not deliver real enquiries. Successful fixture
+tests do not verify FormSubmit activation, CAPTCHA completion or inbox delivery;
+those production checks remain separate.

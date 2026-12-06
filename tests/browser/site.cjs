@@ -28,6 +28,7 @@ for (const width of [390, 768, 1024, 1440]) {
       assert.equal(await page.evaluate(() => document.activeElement.id), 'main', slug);
       if (slug === 'thank-you') continue;
       const toggle = page.locator('.menu-toggle');
+      const summary = page.locator('#primary-nav summary');
       assert.equal(await toggle.isVisible(), width <= 1100);
       if (width <= 1100) {
         assert.equal(await toggle.locator('.icon-open').isVisible(), true, slug);
@@ -37,11 +38,24 @@ for (const width of [390, 768, 1024, 1440]) {
         assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
         assert.equal(await toggle.locator('.icon-close').isVisible(), true, slug);
         assert.equal(await toggle.locator('.icon-open').isVisible(), false, slug);
+        // Follow the actual keyboard order; focusing summary directly would hide
+        // a disclosure placed after its controlled navigation in the DOM.
+        await page.keyboard.press('Tab');
+        assert.equal(await summary.evaluate(el => document.activeElement === el), true, slug);
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await toggle.evaluate(el => document.activeElement === el), true, slug);
+        await page.keyboard.press('Tab');
+      } else {
+        // Desktop keeps the logo before Services and the contact actions after nav.
+        await page.locator('header a').first().focus();
+        await page.keyboard.press('Tab');
+        assert.equal(await summary.evaluate(el => document.activeElement === el), true, slug);
       }
-      const summary = page.locator('#primary-nav summary');
-      await summary.focus();
       await page.keyboard.press('Enter');
-      assert.equal(await page.locator('#primary-nav .service-menu a').first().isVisible(), true);
+      const firstService = page.locator('#primary-nav .service-menu a').first();
+      assert.equal(await firstService.isVisible(), true);
+      await page.keyboard.press('Tab');
+      assert.equal(await firstService.evaluate(el => document.activeElement === el), true, slug);
       await page.keyboard.press('Escape');
       assert.equal(await summary.evaluate(el => document.activeElement === el), true);
       if (width <= 1100) {
