@@ -220,6 +220,12 @@
 
     .mobile-action-bar { display: none; }
 
+    @media (max-width: 1100px) {
+      .nav-shell { column-gap: .8rem; }
+      .nav-actions { margin-left: auto; }
+      .menu-toggle { order: 1; }
+    }
+
     @media (max-width: 960px) {
       nav { position: fixed; inset: 86px 1rem auto 1rem; background: white; box-shadow: var(--shadow); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; flex-direction: column; align-items: stretch; gap: .25rem; transform: translateY(-12px); opacity: 0; pointer-events: none; transition: .18s ease; }
       nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
@@ -240,6 +246,7 @@
       nav { inset: 74px .65rem auto .65rem; }
       .brand img { height: 48px; }
       .call-link { display: none; }
+      .nav-actions { display: none; }
       .hero { min-height: auto; }
       .hero-inner { padding: 5.5rem 0 5rem; }
       .hero-actions { display: grid; grid-template-columns: 1fr; }
@@ -287,6 +294,11 @@
         <span class="brand-fallback">EWF FIRE SERVICES</span>
       </a>
 
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <svg class="icon-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
       <nav id="primary-nav" aria-label="Primary navigation">
         <details class="service-menu">
           <summary>Services</summary>
@@ -308,10 +320,6 @@
       <div class="nav-actions">
         <a class="call-link" href="tel:6046495665"><i class="fa-solid fa-phone"></i> 604-649-5665</a>
         <a class="nav-cta" href="#contact">Request a Quote</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-          <svg class="icon-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
       </div>
     </div>
   </header>
